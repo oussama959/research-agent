@@ -9,3 +9,4 @@ memory.db
 
 # Virtual environments
 .venv
+.env

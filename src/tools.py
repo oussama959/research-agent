@@ -29,3 +29,15 @@ def create_support_ticket(subject: str, priority: str) -> str:
     ticket_id = f"T-{len(TICKETS) + 1:03d}"
     TICKETS.append({"id": ticket_id, "subject": subject, "priority": priority})
     return f"Ticket {ticket_id} created with priority {priority}."
+
+INVOICES = {
+    "C-100": "Invoice INV-2026-118: $29, paid on December 1",
+    "C-200": "Invoice INV-2026-131: $99, unpaid, due December 30",
+}
+
+@tool
+def get_last_invoice(customer_id: str) -> str:
+    """Get the last invoice of a customer. Use ONLY when the customer gives a customer ID like C-100."""
+    if not customer_id.upper().startswith("C-"):
+        return "Invalid customer ID. Ask the customer for their customer ID (format C-123)."
+    return INVOICES.get(customer_id.upper(), "No invoice found for this customer.")
